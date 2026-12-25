@@ -56,12 +56,15 @@
 
   <view wx:if="{{panelOpen}}" class="goal-panel">
     <view class="goal-panel-head">
-      <view class="goal-panel-title">语音开启新星愿罐</view>
+      <view class="goal-panel-title">AI 开启新星愿罐</view>
       <button class="panel-close" bindtap="handleClosePanel" aria-label="关闭面板">×</button>
     </view>
 
+    <view class="ai-badge">🤖 DeepSeek Flash</view>
+
     <button
       class="goal-mic {{isListening ? 'mic-listening' : ''}}"
+      disabled="{{isSubmitting}}"
       bindtap="handlePanelMicToggle"
       aria-label="说出新定期目标"
     >
@@ -90,7 +93,9 @@
         bindinput="handleGoalInput"
         bindconfirm="handleManualGoal"
       />
-      <button class="inline-btn" bindtap="handleManualGoal">创建</button>
+      <button class="inline-btn" loading="{{isSubmitting}}" disabled="{{isSubmitting}}" bindtap="handleManualGoal">
+        {{isSubmitting ? '解析中' : '创建'}}
+      </button>
     </view>
 
     <view class="sample-copy muted small">
@@ -99,6 +104,7 @@
       <text> 或 </text>
       <text class="sample-link" data-text="太空滑板200元" bindtap="handleGoalSample">“太空滑板200元”</text>
     </view>
+    <view class="demo-hint">DeepSeek Flash 解析目标；云函数未就绪时使用本地规则</view>
   </view>
 
   <button class="primary-btn" bindtap="handleOpenPanelAndListen">

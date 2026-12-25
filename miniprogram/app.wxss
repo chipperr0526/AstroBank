@@ -273,6 +273,25 @@ button::after {
   color: #005bae;
 }
 
+.ai-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  background: #d2dcff;
+  color: #005bae;
+  border-radius: 999rpx;
+  padding: 6rpx 20rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.demo-hint {
+  font-size: 22rpx;
+  color: #69769e;
+  line-height: 1.5;
+  text-align: center;
+}
+
 .empty-state {
   padding: 28rpx;
   border: 4rpx dashed #9facd7;

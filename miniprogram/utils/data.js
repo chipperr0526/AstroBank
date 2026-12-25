@@ -152,6 +152,7 @@ function parseVoiceTransaction(text) {
   const title =
     cleaned
       .replace(/(\d+(?:\.\d+)?)\s*(元|块|人民币)?/g, '')
+      .replace(/(花了|奖励|收入|存入)/g, '')
       .replace(/[。，！？]/g, '')
       .trim() || (isExpense ? '语音支出' : '语音存入');
 

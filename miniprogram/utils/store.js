@@ -3,9 +3,8 @@ const {
   STORE_ITEMS,
   INITIAL_BANK_STATE,
   clone,
-  parseVoiceGoal,
-  parseVoiceTransaction,
 } = require('./data');
+const ai = require('./ai');
 
 const STORAGE_KEY = 'starvault_bank_state_v1';
 
@@ -53,9 +52,9 @@ function commit(nextState) {
   return currentState;
 }
 
-function recordTransaction(text, accountId) {
+async function recordTransaction(text, accountId) {
+  const parsed = await ai.parseTransaction(text);
   const prev = getState();
-  const parsed = parseVoiceTransaction(text);
   const isChecking = accountId === 'checking';
   const jar = !isChecking ? prev.jars.find((item) => item.id === accountId) : null;
   const accountName = isChecking ? '活期卡' : (jar && jar.shortLabel) || '活期卡';
@@ -97,6 +96,7 @@ function recordTransaction(text, accountId) {
   const sign = parsed.isExpense ? '-' : '+';
   return {
     ...parsed,
+    provider: parsed.provider || 'local',
     summary: `已自动记账：${parsed.title} ${sign}¥${parsed.amount.toFixed(2)}（+${parsed.earnedPoints} 星币）`,
   };
 }
@@ -138,8 +138,8 @@ function boostJar(jarId, step = 10) {
   return { added, earned };
 }
 
-function createJarFromVoice(transcript) {
-  const { name, target } = parseVoiceGoal(transcript);
+async function createJarFromVoice(transcript) {
+  const { name, target, provider } = await ai.parseGoal(transcript);
   const newJar = {
     id: `jar-${Date.now()}`,
     name,
@@ -160,7 +160,7 @@ function createJarFromVoice(transcript) {
     jars: [...prev.jars, newJar],
   });
 
-  return { name, target, pointsEarned: 5 };
+  return { name, target, pointsEarned: 5, provider: provider || 'local' };
 }
 
 function redeemItem(itemId) {

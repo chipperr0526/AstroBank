@@ -21,6 +21,8 @@ Page({
     isListening: false,
     inputText: '',
     resultMessage: '',
+    isSubmitting: false,
+    aiHint: 'DeepSeek Flash 智能解析 · 麦克风当前为演示录入',
     menuVisible: false,
   },
 
@@ -41,6 +43,7 @@ Page({
   },
 
   onUnload() {
+    this._destroyed = true;
     this.stopListening();
     if (this.resultTimer) {
       clearTimeout(this.resultTimer);
@@ -122,20 +125,39 @@ Page({
     }
   },
 
-  submitTransaction(text) {
+  async submitTransaction(text) {
     const cleaned = String(text || '').trim();
-    if (!cleaned) return;
+    if (!cleaned || this.data.isSubmitting) return;
     this.stopListening();
-    const result = store.recordTransaction(cleaned, this.data.activeAccount.id);
-    if (this.resultTimer) clearTimeout(this.resultTimer);
-    this.refreshState({
-      inputText: '',
-      resultMessage: result.summary,
-    });
-    this.resultTimer = setTimeout(() => {
-      this.setData({ resultMessage: '' });
-      this.resultTimer = null;
-    }, 3200);
+    this.setData({ isSubmitting: true, resultMessage: '' });
+
+    try {
+      const result = await store.recordTransaction(cleaned, this.data.activeAccount.id);
+      if (this._destroyed) return;
+      const isDeepSeek = result.provider === 'deepseek-flash';
+      this.refreshState({
+        inputText: '',
+        resultMessage: result.summary,
+        aiHint: isDeepSeek
+          ? '本次已由 DeepSeek Flash 智能解析'
+          : 'DeepSeek Flash 云函数未就绪，本次已用本地规则解析',
+      });
+      if (this.resultTimer) clearTimeout(this.resultTimer);
+      this.resultTimer = setTimeout(() => {
+        if (this._destroyed) return;
+        this.setData({
+          resultMessage: '',
+          aiHint: 'DeepSeek Flash 智能解析 · 麦克风当前为演示录入',
+        });
+        this.resultTimer = null;
+      }, 4500);
+    } catch (err) {
+      if (!this._destroyed) {
+        wx.showToast({ title: '记账失败，请稍后重试', icon: 'none' });
+      }
+    } finally {
+      if (!this._destroyed) this.setData({ isSubmitting: false });
+    }
   },
 
   handleInput(event) {

@@ -40,12 +40,14 @@
 
   <view class="card voice-card">
     <view class="voice-heading">
+      <view class="ai-badge">🤖 DeepSeek Flash</view>
       <view class="voice-title">说一句话就记账</view>
       <view class="muted small">花钱或存钱都能赚星币，自动存入流水</view>
     </view>
 
     <button
       class="mic-button {{isListening ? 'mic-listening' : ''}}"
+      disabled="{{isSubmitting}}"
       bindtap="handleMicToggle"
       aria-label="点击开始或停止语音记账"
     >
@@ -74,7 +76,9 @@
         bindinput="handleInput"
         bindconfirm="handleManualSubmit"
       />
-      <button class="inline-btn" bindtap="handleManualSubmit">记账</button>
+      <button class="inline-btn" loading="{{isSubmitting}}" disabled="{{isSubmitting}}" bindtap="handleManualSubmit">
+        {{isSubmitting ? '解析中' : '记账'}}
+      </button>
     </view>
 
     <view class="sample-copy muted small">
@@ -83,7 +87,7 @@
       <text> 或 </text>
       <text class="sample-link secondary-link" data-text="买牛奶花了6元" bindtap="handleSample">“买牛奶花了6元”</text>
     </view>
-    <view class="demo-hint">演示版使用模拟语音识别，文字输入可随时使用</view>
+    <view class="demo-hint">{{aiHint}}</view>
   </view>
 
   <view class="ledger-section">

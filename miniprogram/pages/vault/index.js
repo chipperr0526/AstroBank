@@ -17,6 +17,7 @@ Page({
     isListening: false,
     goalInput: '',
     voiceResult: '',
+    isSubmitting: false,
     menuVisible: false,
   },
 
@@ -37,6 +38,7 @@ Page({
   },
 
   onUnload() {
+    this._destroyed = true;
     this.stopListening();
     if (this.toastTimer) {
       clearTimeout(this.toastTimer);
@@ -136,17 +138,29 @@ Page({
     this.submitGoal(event.currentTarget.dataset.text);
   },
 
-  submitGoal(text) {
+  async submitGoal(text) {
     const cleaned = String(text || '').trim();
-    if (!cleaned) return;
+    if (!cleaned || this.data.isSubmitting) return;
     this.stopListening();
-    const created = store.createJarFromVoice(cleaned);
-    this.refreshState({
-      panelOpen: true,
-      goalInput: '',
-      voiceResult: `识别：“${cleaned}” → 已创建 ${created.name} (¥${created.target}) +${created.pointsEarned} 星币`,
-    });
-    this.showToast(`开启目标 +${created.pointsEarned} 星币`);
+    this.setData({ isSubmitting: true, voiceResult: '' });
+
+    try {
+      const created = await store.createJarFromVoice(cleaned);
+      if (this._destroyed) return;
+      const label = created.provider === 'deepseek-flash' ? 'DeepSeek Flash' : '本地规则';
+      this.refreshState({
+        panelOpen: true,
+        goalInput: '',
+        voiceResult: `${label}解析：“${cleaned}” → 已创建 ${created.name} (¥${created.target}) +${created.pointsEarned} 星币`,
+      });
+      this.showToast(`开启目标 +${created.pointsEarned} 星币`);
+    } catch (err) {
+      if (!this._destroyed) {
+        wx.showToast({ title: '创建失败，请稍后重试', icon: 'none' });
+      }
+    } finally {
+      if (!this._destroyed) this.setData({ isSubmitting: false });
+    }
   },
 
   openStore() {

@@ -2,8 +2,8 @@
   "name": "starvault-miniprogram",
   "private": true,
   "version": "1.0.0",
-  "description": "星际银行微信小程序",
+  "description": "星际银行微信小程序（DeepSeek Flash 智能解析）",
   "scripts": {
-    "check": "find miniprogram -name '*.js' -exec node --check {} +"
+    "check": "find miniprogram cloudfunctions -name '*.js' -exec node --check {} +"
   }
 }
