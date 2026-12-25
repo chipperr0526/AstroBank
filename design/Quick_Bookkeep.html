@@ -1,0 +1,448 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>快速记账 — 星际钱罐</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="82ce09930a3e54a0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#FF7A00',
+        'success': '#00A86B',
+        'light-primary': '#005BAE',
+        'light-on-primary': '#EFF2FF',
+        'light-primary-container': '#5FA1FF',
+        'light-on-primary-container': '#002349',
+        'light-secondary': '#954400',
+        'light-on-secondary': '#FFF0E9',
+        'light-secondary-container': '#FFC5A4',
+        'light-on-secondary-container': '#763500',
+        'light-tertiary': '#B60051',
+        'light-on-tertiary': '#FFEFF0',
+        'light-tertiary-container': '#FF8FA9',
+        'light-on-tertiary-container': '#66002A',
+        'light-error': '#B31B25',
+        'light-on-error': '#FFEFEE',
+        'light-error-container': '#FB5151',
+        'light-on-error-container': '#570008',
+        'light-background': '#F6F6FF',
+        'light-on-background': '#202D51',
+        'light-surface': '#F6F6FF',
+        'light-surface-dim': '#C7D3FF',
+        'light-surface-bright': '#F6F6FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EEF0FF',
+        'light-surface-container': '#E2E7FF',
+        'light-surface-container-high': '#DAE1FF',
+        'light-surface-container-highest': '#D2DCFF',
+        'light-on-surface': '#202D51',
+        'light-surface-variant': '#D2DCFF',
+        'light-on-surface-variant': '#4D5A81',
+        'light-outline': '#69769E',
+        'light-outline-variant': '#9FACD7',
+        'light-inverse-surface': '#000C2D',
+        'light-inverse-on-surface': '#8F9CC6',
+        'light-inverse-primary': '#3491FF',
+        'dark-primary': '#7BAFFF',
+        'dark-on-primary': '#002E5E',
+        'dark-primary-container': '#5FA1FF',
+        'dark-on-primary-container': '#002349',
+        'dark-secondary': '#FF7B04',
+        'dark-on-secondary': '#3D1800',
+        'dark-secondary-container': '#994700',
+        'dark-on-secondary-container': '#FFF6F2',
+        'dark-tertiary': '#FF6C94',
+        'dark-on-tertiary': '#48001B',
+        'dark-tertiary-container': '#F43377',
+        'dark-on-tertiary-container': '#000000',
+        'dark-error': '#FF716C',
+        'dark-on-error': '#490006',
+        'dark-error-container': '#9F0519',
+        'dark-on-error-container': '#FFA8A3',
+        'dark-background': '#000C2D',
+        'dark-on-background': '#DFE4FF',
+        'dark-surface': '#000C2D',
+        'dark-surface-dim': '#000C2D',
+        'dark-surface-bright': '#102960',
+        'dark-surface-container-lowest': '#000000',
+        'dark-surface-container-low': '#001038',
+        'dark-surface-container': '#021742',
+        'dark-surface-container-high': '#061D4B',
+        'dark-surface-container-highest': '#0B2355',
+        'dark-on-surface': '#DFE4FF',
+        'dark-surface-variant': '#0B2355',
+        'dark-on-surface-variant': '#9DAAD5',
+        'dark-outline': '#67749C',
+        'dark-outline-variant': '#3A476C',
+        'dark-inverse-surface': '#FAF8FF',
+        'dark-inverse-on-surface': '#47547A',
+        'dark-inverse-primary': '#005FB4',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-light-surface flex flex-col justify-between pb-[84px]">
+
+    <!-- WeChat Mini Program Top Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b-2 border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center border-2 border-light-primary">
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">account_balance</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-sm text-light-on-surface leading-none" data-design-text-token="headline-sm">星际银行</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">小宇 · 虚拟卡 ··8824</span>
+        </div>
+      </div>
+
+      <!-- WeChat Mini Program Capsule -->
+      <div class="inline-flex items-center rounded-full bg-light-surface-container-lowest border-2 border-light-outline-variant px-gutter-sm py-gutter-xs gap-gutter-sm" aria-label="小程序菜单">
+        <span class="material-symbols-outlined text-[16px] text-light-on-surface" aria-hidden="true">more_horiz</span>
+        <span class="w-[1px] h-3.5 bg-light-outline-variant" aria-hidden="true"></span>
+        <span class="material-symbols-outlined text-[16px] text-light-on-surface" aria-hidden="true">adjust</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- Virtual Bank Card Strip -->
+      <section data-component-id="card-vault-hero" data-component-type="card" data-component-variant="filled" aria-label="虚拟银行卡" class="rounded-lg bg-light-primary text-light-on-primary border-2 border-light-primary px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-primary" data-design-text-token="label-sm">活期储蓄卡 ··8824</span>
+          <span id="active-jar-balance" class="font-mono text-mono-lg tabular-nums text-light-on-primary" data-design-text-token="mono-lg">¥142.50</span>
+        </div>
+        <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+          <span id="quick-points-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">320 星币</span>
+          <span class="font-body text-body-sm text-light-on-primary" data-design-text-token="body-sm">本周利息 +¥2.80</span>
+        </div>
+      </section>
+
+      <!-- Account Selector Pills -->
+      <section aria-label="选择银行账户" class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs" role="group">
+        <button type="button" data-jar="活期卡" data-bal="¥142.50" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="jar-pill shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary border-2 border-light-primary font-body text-label-sm transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">credit_card</span>
+          <span data-design-text-token="label-sm">活期卡</span>
+        </button>
+
+        <button type="button" data-jar="望远镜定期" data-bal="¥170.00" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" aria-pressed="false" class="jar-pill shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline-variant font-body text-label-sm transition-colors duration-state-change ease-state-change hover:border-light-primary">
+          <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">visibility</span>
+          <span data-design-text-token="label-sm">望远镜定期</span>
+        </button>
+
+        <button type="button" data-jar="乐高储蓄" data-bal="¥90.00" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" aria-pressed="false" class="jar-pill shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline-variant font-body text-label-sm transition-colors duration-state-change ease-state-change hover:border-light-primary">
+          <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">toys</span>
+          <span data-design-text-token="label-sm">乐高储蓄</span>
+        </button>
+      </section>
+
+      <!-- Voice-First Bookkeep Card -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" aria-label="语音记账" class="rounded-lg bg-light-surface-container-lowest border-2 border-light-outline-variant p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">说一句话就记账</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">花钱或存钱都能赚星币，自动存入流水</p>
+        </div>
+
+        <button id="btn-voice-input" type="button" aria-pressed="false" aria-label="点击开始语音记账" class="w-20 h-20 rounded-full bg-light-primary text-light-on-primary border-2 border-light-primary flex items-center justify-center transition-colors duration-state-change ease-state-change hover:bg-light-primary-container active:scale-[0.96]">
+          <span id="voice-icon" class="material-symbols-outlined text-[36px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">mic</span>
+        </button>
+
+        <span id="voice-cta-label" class="font-body text-label-lg text-light-primary" data-design-text-token="label-lg">点击说话记账</span>
+
+        <div id="voice-status" hidden class="w-full rounded-md bg-light-secondary-container text-light-on-secondary-container border-2 border-light-secondary px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">graphic_eq</span>
+            <span id="voice-status-text" class="font-body text-body-sm" data-design-text-token="body-sm">正在聆听... 请说出金额和用途</span>
+          </div>
+          <button type="button" id="btn-voice-cancel" class="font-body text-label-sm text-light-on-secondary-container" data-design-text-token="label-sm">停止</button>
+        </div>
+
+        <div id="voice-result" hidden class="w-full rounded-md bg-light-primary-container text-light-on-primary-container border-2 border-light-primary px-gutter-md py-gutter-sm flex items-center justify-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+          <span id="voice-result-text" class="font-body text-label-sm" data-design-text-token="label-sm">已自动记账！</span>
+        </div>
+
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+          试试说：“整理书桌奖励20元” 或 “买牛奶花了6元”
+        </p>
+      </section>
+
+      <!-- Recent 2 Entries Preview -->
+      <section aria-label="银行流水" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">银行流水</h2>
+
+        <div id="recent-list" class="flex flex-col gap-gutter-sm">
+          <article class="rounded-lg bg-light-surface-container-lowest border-2 border-light-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="w-9 h-9 rounded-md bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cleaning_services</span>
+              </div>
+              <div class="min-w-0">
+                <p class="font-body text-title-md text-light-on-surface truncate" data-design-text-token="title-md">洗碗工资</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">今天 · 活期卡</p>
+              </div>
+            </div>
+            <div class="flex flex-col items-end shrink-0">
+              <span class="font-mono text-mono-md tabular-nums text-light-primary" data-design-text-token="mono-md">+¥15.00</span>
+              <span class="font-mono text-mono-sm tabular-nums text-light-secondary" data-design-text-token="mono-sm">+15 星币</span>
+            </div>
+          </article>
+
+          <article class="rounded-lg bg-light-surface-container-lowest border-2 border-light-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="w-9 h-9 rounded-md bg-light-surface-container-low text-light-secondary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bakery_dining</span>
+              </div>
+              <div class="min-w-0">
+                <p class="font-body text-title-md text-light-on-surface truncate" data-design-text-token="title-md">草莓牛奶</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">昨天 · 活期卡</p>
+              </div>
+            </div>
+            <div class="flex flex-col items-end shrink-0">
+              <span class="font-mono text-mono-md tabular-nums text-light-secondary" data-design-text-token="mono-md">-¥6.50</span>
+              <span class="font-mono text-mono-sm tabular-nums text-light-secondary" data-design-text-token="mono-sm">+7 星币</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Bar (Shared Shell) -->
+    <nav aria-label="主导航" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-20 bg-light-surface-container-lowest border-t-2 border-light-outline-variant px-page-margin py-gutter-sm grid grid-cols-3 gap-gutter-sm">
+      <a href="../quick-bookkeep/QuickBookkeep.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md bg-light-surface-variant text-light-primary">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">swap_horiz</span>
+        <span class="font-body text-label-sm" data-design-text-token="label-sm">存取</span>
+      </a>
+      <a href="../savings-goals/SavingsGoals.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">savings</span>
+        <span class="font-body text-label-sm" data-design-text-token="label-sm">金库</span>
+      </a>
+      <a href="../points-store/PointsStore.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+        <span class="font-body text-label-sm" data-design-text-token="label-sm">商店</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      let selectedJar = '活期卡';
+      let activePill = document.querySelector('.jar-pill[aria-pressed="true"]');
+      const activeJarBal = document.getElementById('active-jar-balance');
+      const quickPointsBadge = document.getElementById('quick-points-badge');
+      const recentList = document.getElementById('recent-list');
+      const voiceBtn = document.getElementById('btn-voice-input');
+      const voiceCtaLabel = document.getElementById('voice-cta-label');
+      const voiceStatus = document.getElementById('voice-status');
+      const voiceStatusText = document.getElementById('voice-status-text');
+      const voiceResult = document.getElementById('voice-result');
+      const voiceResultText = document.getElementById('voice-result-text');
+      const voiceCancel = document.getElementById('btn-voice-cancel');
+      let recognition = null;
+      let simTimer = null;
+
+      function getPoints() {
+        const stored = parseInt(localStorage.getItem('starvault_points') || '320', 10);
+        return Number.isNaN(stored) ? 320 : stored;
+      }
+
+      function setPoints(next) {
+        localStorage.setItem('starvault_points', String(next));
+        if (quickPointsBadge) quickPointsBadge.textContent = next + ' 星币';
+      }
+
+      setPoints(getPoints());
+
+      document.querySelectorAll('.jar-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activePill = btn;
+          selectedJar = btn.dataset.jar;
+          activeJarBal.textContent = btn.dataset.bal;
+          document.querySelectorAll('.jar-pill').forEach((p) => {
+            p.setAttribute('aria-pressed', 'false');
+            p.className = 'jar-pill shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline-variant font-body text-label-sm transition-colors duration-state-change ease-state-change hover:border-light-primary';
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'jar-pill shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary border-2 border-light-primary font-body text-label-sm transition-colors duration-state-change ease-state-change';
+        });
+      });
+
+      function inferIcon(text) {
+        if (/零食|牛奶|糖|吃|喝/.test(text)) return 'bakery_dining';
+        if (/书|绘本|阅读/.test(text)) return 'menu_book';
+        if (/洗碗|扫地|书桌|家务|浇花/.test(text)) return 'cleaning_services';
+        return 'payments';
+      }
+
+      function recordVoiceEntry(text) {
+        const numMatch = text.match(/(\d+(?:\.\d+)?)/);
+        const val = numMatch ? parseFloat(numMatch[1]) : 10;
+        const isExpense = /买|花|支出|零食|牛奶|玩具/.test(text);
+        const formatted = (isExpense ? '-¥' : '+¥') + val.toFixed(2);
+        const earnedPoints = Math.max(1, Math.round(val));
+        const title = text.replace(/(\d+(?:\.\d+)?)\s*元?/g, '').trim() || (isExpense ? '语音支出' : '语音存入');
+        const colorClass = isExpense ? 'text-light-secondary' : 'text-light-primary';
+        const iconBg = isExpense ? 'bg-light-surface-container-low text-light-secondary' : 'bg-light-surface-variant text-light-primary';
+        const icon = inferIcon(text);
+
+        const currentBal = parseFloat((activeJarBal.textContent || '0').replace(/[^\d.]/g, '')) || 0;
+        const nextBal = Math.max(0, currentBal + (isExpense ? -val : val));
+        const nextBalText = '¥' + nextBal.toFixed(2);
+        activeJarBal.textContent = nextBalText;
+        if (activePill) activePill.dataset.bal = nextBalText;
+
+        setPoints(getPoints() + earnedPoints);
+
+        const card = document.createElement('article');
+        card.className = 'rounded-lg bg-light-surface-container-lowest border-2 border-light-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm';
+        card.innerHTML = `
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-9 h-9 rounded-md ${iconBg} flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">${icon}</span>
+            </div>
+            <div class="min-w-0">
+              <p class="font-body text-title-md text-light-on-surface truncate" data-design-text-token="title-md">${title}</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">刚刚 · ${selectedJar}</p>
+            </div>
+          </div>
+          <div class="flex flex-col items-end shrink-0">
+            <span class="font-mono text-mono-md tabular-nums ${colorClass}" data-design-text-token="mono-md">${formatted}</span>
+            <span class="font-mono text-mono-sm tabular-nums text-light-secondary" data-design-text-token="mono-sm">+${earnedPoints} 星币</span>
+          </div>
+        `;
+
+        recentList.prepend(card);
+        while (recentList.children.length > 2) {
+          recentList.removeChild(recentList.lastElementChild);
+        }
+
+        stopVoice();
+        voiceResultText.textContent = `已自动记账：${title} ${formatted}（+${earnedPoints} 星币）`;
+        voiceResult.hidden = false;
+        setTimeout(() => { voiceResult.hidden = true; }, 3000);
+      }
+
+      function stopVoice() {
+        if (recognition) {
+          try { recognition.stop(); } catch (e) {}
+          recognition = null;
+        }
+        if (simTimer) {
+          clearTimeout(simTimer);
+          simTimer = null;
+        }
+        voiceStatus.hidden = true;
+        voiceBtn.setAttribute('aria-pressed', 'false');
+        voiceCtaLabel.textContent = '点击说话记账';
+      }
+
+      voiceBtn.addEventListener('click', () => {
+        if (!voiceStatus.hidden) {
+          stopVoice();
+          return;
+        }
+        voiceResult.hidden = true;
+        voiceBtn.setAttribute('aria-pressed', 'true');
+        voiceCtaLabel.textContent = '正在听你说话...';
+        voiceStatusText.textContent = '正在聆听... 请说出金额和用途';
+        voiceStatus.hidden = false;
+
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRecognition) {
+          recognition = new SpeechRecognition();
+          recognition.lang = 'zh-CN';
+          recognition.interimResults = false;
+          recognition.onresult = (event) => {
+            const transcript = event.results[0][0].transcript;
+            recordVoiceEntry(transcript);
+          };
+          recognition.onerror = () => {
+            stopVoice();
+          };
+          recognition.onend = () => {
+            stopVoice();
+          };
+          recognition.start();
+        } else {
+          simTimer = setTimeout(() => {
+            recordVoiceEntry('整理书桌奖励20元');
+          }, 1200);
+        }
+      });
+
+      voiceCancel.addEventListener('click', stopVoice);
+    })();
+  </script>
+
+
+</body></html>

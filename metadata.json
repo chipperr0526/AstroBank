@@ -1,0 +1,6 @@
+{
+  "name": "星际银行",
+  "description": "开口就能记账，存钱还能赚星币换好礼的儿童虚拟银行应用。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
