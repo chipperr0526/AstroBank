@@ -1,0 +1,66 @@
+<view wx:if="{{visible}}" class="menu-mask" bindtap="handleClose" catchtouchmove="noop">
+  <view class="menu-panel" catchtap="noop">
+    <view class="menu-header">
+      <view>
+        <view class="menu-title">小宇的星际账户</view>
+        <view class="menu-subtitle">虚拟卡 ··8824 · {{bankState.points}} 星币</view>
+      </view>
+      <button class="close-btn" bindtap="handleClose" aria-label="关闭菜单">×</button>
+    </view>
+
+    <view class="menu-section">
+      <view class="section-label">快捷页面</view>
+      <view class="quick-grid">
+        <button
+          wx:for="{{quickLinks}}"
+          wx:key="id"
+          class="quick-item"
+          data-screen="{{item.id}}"
+          bindtap="handleNavigate"
+        >
+          <text class="quick-icon">{{item.icon}}</text>
+          <text>{{item.label}}</text>
+        </button>
+      </view>
+    </view>
+
+    <button wx:if="{{hasGoldSkin}}" class="skin-bar" bindtap="handleToggleSkin">
+      <text>💳 当前卡面：{{bankState.activeSkin === 'gold' ? '炫彩金卡' : '经典蓝卡'}}</text>
+      <text class="skin-action">切换</text>
+    </button>
+
+    <view class="menu-section">
+      <view class="section-label">已兑换好礼（{{ownedItems.length}}）</view>
+      <view wx:if="{{ownedItems.length === 0}}" class="owned-empty">
+        还没有兑换物品，去积分商店逛逛吧
+      </view>
+      <view wx:else class="owned-list">
+        <view wx:for="{{ownedItems}}" wx:key="id" class="owned-item">
+          <text class="owned-name">{{item.name}}</text>
+          <text class="owned-desc">{{item.description}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="menu-section">
+      <view class="section-label">全部流水（{{bankState.transactions.length}} 笔）</view>
+      <scroll-view scroll-y="{{true}}" class="ledger-scroll">
+        <view
+          wx:for="{{ledgerItems}}"
+          wx:key="id"
+          class="ledger-item"
+        >
+          <view class="ledger-left">
+            <view class="ledger-title">{{item.title}}</view>
+            <view class="ledger-meta">{{item.timeLabel}} · {{item.accountName}}</view>
+          </view>
+          <view class="ledger-amount {{item.isExpense ? 'expense' : 'income'}}">
+            {{item.isExpense ? '-' : '+'}}{{item.amountText}}
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <button class="reset-btn" bindtap="handleReset">重置示例数据</button>
+  </view>
+</view>

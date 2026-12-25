@@ -1,0 +1,20 @@
+{
+  "description": "星际银行微信小程序",
+  "miniprogramRoot": "miniprogram/",
+  "compileType": "miniprogram",
+  "projectname": "starvault-miniprogram",
+  "appid": "touristappid",
+  "libVersion": "latest",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "urlCheck": false,
+    "coverView": true,
+    "autoAudits": false
+  },
+  "packOptions": {
+    "ignore": []
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "pages": [
+    "pages/welcome/index",
+    "pages/bookkeep/index",
+    "pages/vault/index",
+    "pages/store/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#f6f6ff",
+    "navigationBarTitleText": "星际银行",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f6f6ff",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#4d5a81",
+    "selectedColor": "#005bae",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/bookkeep/index",
+        "text": "存取",
+        "iconPath": "assets/tabbar/swap.png",
+        "selectedIconPath": "assets/tabbar/swap-active.png"
+      },
+      {
+        "pagePath": "pages/vault/index",
+        "text": "金库",
+        "iconPath": "assets/tabbar/vault.png",
+        "selectedIconPath": "assets/tabbar/vault-active.png"
+      },
+      {
+        "pagePath": "pages/store/index",
+        "text": "商店",
+        "iconPath": "assets/tabbar/store.png",
+        "selectedIconPath": "assets/tabbar/store-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

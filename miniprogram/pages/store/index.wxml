@@ -1,0 +1,75 @@
+<view class="page-body">
+  <view class="toolbar">
+    <view class="toolbar-brand">
+      <view class="logo-badge">🏦</view>
+      <view>
+        <view class="toolbar-title">积分商店</view>
+        <view class="toolbar-subtitle">用星币兑换好礼与特权</view>
+      </view>
+    </view>
+    <button class="outline-btn" bindtap="openMenu">账户菜单</button>
+  </view>
+
+  <view class="hero-card points-hero">
+    <view class="points-copy">
+      <view class="points-label">我的银行积分</view>
+      <view class="points-value mono">{{bankState.points}} 星币</view>
+      <view class="points-desc">花钱记账、存钱罐存钱都能赚星币</view>
+    </view>
+    <view class="points-star">⭐</view>
+  </view>
+
+  <scroll-view scroll-x="{{true}}" class="chips-scroll" enhanced="{{true}}" show-scrollbar="{{false}}">
+    <view class="chip-row">
+      <button
+        wx:for="{{categories}}"
+        wx:key="id"
+        class="chip {{filter === item.id ? 'chip-active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="handleFilter"
+      >
+        {{item.label}}
+      </button>
+    </view>
+  </scroll-view>
+
+  <view class="store-section">
+    <view class="section-head">
+      <view class="section-title">积分商店</view>
+      <view wx:if="{{toast}}" class="toast-inline {{toast.isError ? 'toast-error' : ''}}">
+        {{toast.message}}
+      </view>
+    </view>
+
+    <view class="goods-grid">
+      <view wx:for="{{visibleItems}}" wx:key="id" class="card goods-card">
+        <view class="goods-top">
+          <view class="icon-box tone-{{item.iconTone}}">{{item.icon}}</view>
+          <view class="goods-name">{{item.name}}</view>
+          <view class="goods-desc">{{item.description}}</view>
+        </view>
+
+        <view class="goods-footer">
+          <view class="goods-cost mono">{{item.cost}} 星币</view>
+          <button
+            class="redeem-btn {{item.isRedeemed ? 'redeem-done' : ''}}"
+            disabled="{{item.isRedeemed}}"
+            data-id="{{item.id}}"
+            bindtap="handleRedeem"
+          >
+            {{item.isRedeemed ? '已兑换' : '兑换'}}
+          </button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <bank-menu
+    visible="{{menuVisible}}"
+    bank-state="{{bankState}}"
+    bind:close="closeMenu"
+    bind:navigate="handleMenuNavigate"
+    bind:toggleskin="toggleSkin"
+    bind:reset="resetData"
+  />
+</view>

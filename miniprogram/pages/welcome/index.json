@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "星际银行",
+  "usingComponents": {
+    "bank-menu": "/components/bank-menu/index"
+  }
+}

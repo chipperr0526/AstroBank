@@ -1,0 +1,46 @@
+<view class="page-body welcome-page">
+  <view class="toolbar">
+    <view class="toolbar-brand">
+      <view class="logo-badge">🏦</view>
+      <view class="toolbar-title">星际银行</view>
+    </view>
+    <button class="outline-btn" bindtap="openMenu">账户菜单</button>
+  </view>
+
+  <view class="hero-card hero-banner">
+    <image class="hero-image" src="{{piggyImage}}" mode="aspectFill" />
+    <view class="hero-title">欢迎来到星际银行</view>
+    <view class="hero-desc">开口就能记账，存钱还能赚星币换好礼</view>
+  </view>
+
+  <view class="feature-list">
+    <button
+      wx:for="{{features}}"
+      wx:key="screen"
+      class="card feature-card"
+      data-screen="{{item.screen}}"
+      bindtap="handleNavigate"
+    >
+      <view class="icon-box {{item.tone}}">{{item.icon}}</view>
+      <view class="feature-copy">
+        <view class="feature-title">{{item.title}}</view>
+        <view class="feature-desc">{{item.desc}}</view>
+      </view>
+      <view class="feature-arrow">›</view>
+    </button>
+  </view>
+
+  <button class="primary-btn" data-screen="bookkeep" bindtap="handleNavigate">
+    <text>进入我的银行</text>
+    <text>→</text>
+  </button>
+
+  <bank-menu
+    visible="{{menuVisible}}"
+    bank-state="{{bankState}}"
+    bind:close="closeMenu"
+    bind:navigate="handleNavigate"
+    bind:toggleskin="toggleSkin"
+    bind:reset="resetData"
+  />
+</view>

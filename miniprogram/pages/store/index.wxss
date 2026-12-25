@@ -1,0 +1,111 @@
+.points-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24rpx;
+}
+
+.points-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+  min-width: 0;
+}
+
+.points-label {
+  font-size: 24rpx;
+  color: #eff2ff;
+}
+
+.points-value {
+  font-size: 50rpx;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #eff2ff;
+}
+
+.points-desc {
+  font-size: 24rpx;
+  color: #eff2ff;
+}
+
+.points-star {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 24rpx;
+  background: #5fa1ff;
+  border: 4rpx solid #eff2ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 50rpx;
+  flex-shrink: 0;
+}
+
+.store-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.goods-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18rpx;
+}
+
+.goods-card {
+  padding: 24rpx 20rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20rpx;
+  min-width: 0;
+}
+
+.goods-top {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.goods-name {
+  font-size: 29rpx;
+  font-weight: 600;
+  color: #202d51;
+  line-height: 1.35;
+}
+
+.goods-desc {
+  font-size: 23rpx;
+  color: #4d5a81;
+}
+
+.goods-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8rpx;
+}
+
+.goods-cost {
+  font-size: 22rpx;
+  color: #005bae;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.redeem-btn {
+  padding: 10rpx 20rpx;
+  border-radius: 14rpx;
+  background: #005bae;
+  color: #ffffff;
+  font-size: 23rpx;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.redeem-done {
+  background: #dae1ff;
+  color: #4d5a81;
+}

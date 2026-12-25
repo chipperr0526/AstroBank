@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "语音记账",
+  "usingComponents": {
+    "bank-menu": "/components/bank-menu/index"
+  }
+}

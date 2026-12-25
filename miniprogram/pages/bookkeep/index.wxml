@@ -1,0 +1,126 @@
+<view class="page-body">
+  <view class="toolbar">
+    <view class="toolbar-brand">
+      <view class="logo-badge">🏦</view>
+      <view>
+        <view class="toolbar-title">星际银行</view>
+        <view class="toolbar-subtitle">小宇 · 虚拟卡 ··8824</view>
+      </view>
+    </view>
+    <button class="outline-btn" bindtap="openMenu">账户菜单</button>
+  </view>
+
+  <view class="bank-card {{isGoldSkin ? 'gold-card' : ''}}">
+    <view class="bank-card-left">
+      <view class="card-label">{{activeAccount.cardTitle}}</view>
+      <view class="card-balance mono">{{cardBalanceText}}</view>
+    </view>
+    <view class="bank-card-right">
+      <button class="coin-pill" bindtap="openStore">{{bankState.points}} 星币</button>
+      <view class="interest-text">
+        本周利息 +{{weeklyInterestText}}{{bankState.interestDoubled ? ' (x2)' : ''}}
+      </view>
+    </view>
+  </view>
+
+  <scroll-view scroll-x="{{true}}" class="chips-scroll" enhanced="{{true}}" show-scrollbar="{{false}}">
+    <view class="chip-row">
+      <button
+        wx:for="{{accounts}}"
+        wx:key="id"
+        class="chip {{activeAccountId === item.id ? 'chip-active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="handleAccountSelect"
+      >
+        <text>{{item.icon}}</text>
+        <text>{{item.label}}</text>
+      </button>
+    </view>
+  </scroll-view>
+
+  <view class="card voice-card">
+    <view class="voice-heading">
+      <view class="voice-title">说一句话就记账</view>
+      <view class="muted small">花钱或存钱都能赚星币，自动存入流水</view>
+    </view>
+
+    <button
+      class="mic-button {{isListening ? 'mic-listening' : ''}}"
+      bindtap="handleMicToggle"
+      aria-label="点击开始或停止语音记账"
+    >
+      {{isListening ? '📊' : '🎙️'}}
+    </button>
+
+    <view class="mic-status {{isListening ? 'listening-text' : ''}}">
+      {{isListening ? '正在听你说话...' : '点击说话记账'}}
+    </view>
+
+    <view wx:if="{{isListening}}" class="status-box listening-box listening-row">
+      <text>正在聆听... 请说出金额和用途</text>
+      <button class="stop-link" bindtap="stopListening">停止</button>
+    </view>
+
+    <view wx:if="{{resultMessage}}" class="status-box result-box">
+      ✓ {{resultMessage}}
+    </view>
+
+    <view class="input-bar">
+      <input
+        class="text-input"
+        value="{{inputText}}"
+        placeholder="也可输入：买牛奶花了6元"
+        confirm-type="done"
+        bindinput="handleInput"
+        bindconfirm="handleManualSubmit"
+      />
+      <button class="inline-btn" bindtap="handleManualSubmit">记账</button>
+    </view>
+
+    <view class="sample-copy muted small">
+      <text>试试说：</text>
+      <text class="sample-link" data-text="整理书桌奖励20元" bindtap="handleSample">“整理书桌奖励20元”</text>
+      <text> 或 </text>
+      <text class="sample-link secondary-link" data-text="买牛奶花了6元" bindtap="handleSample">“买牛奶花了6元”</text>
+    </view>
+    <view class="demo-hint">演示版使用模拟语音识别，文字输入可随时使用</view>
+  </view>
+
+  <view class="ledger-section">
+    <view class="section-head">
+      <view class="section-title">银行流水</view>
+      <button wx:if="{{bankState.transactions.length > 2}}" class="view-all-btn" bindtap="openMenu">
+        查看全部（{{bankState.transactions.length}}）
+      </button>
+    </view>
+
+    <view class="entry-list">
+      <view wx:for="{{recentEntries}}" wx:key="id" class="card entry-card">
+        <view class="entry-left">
+          <view class="entry-icon {{item.isExpense ? 'tone-secondary' : 'tone-primary'}}">
+            {{item.icon}}
+          </view>
+          <view class="entry-copy">
+            <view class="entry-title">{{item.title}}</view>
+            <view class="entry-meta muted small">{{item.timeLabel}} · {{item.accountName}}</view>
+          </view>
+        </view>
+        <view class="entry-amounts">
+          <view class="entry-amount mono {{item.isExpense ? 'expense-text' : 'income-text'}}">
+            {{item.isExpense ? '-' : '+'}}{{item.amountText}}
+          </view>
+          <view class="entry-points">+{{item.earnedPoints}} 星币</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <bank-menu
+    visible="{{menuVisible}}"
+    bank-state="{{bankState}}"
+    bind:close="closeMenu"
+    bind:navigate="handleMenuNavigate"
+    bind:toggleskin="toggleSkin"
+    bind:reset="resetData"
+  />
+</view>

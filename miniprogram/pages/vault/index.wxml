@@ -1,0 +1,117 @@
+<view class="page-body">
+  <view class="toolbar">
+    <view class="toolbar-brand">
+      <view class="logo-badge">🏦</view>
+      <view>
+        <view class="toolbar-title">定期金库</view>
+        <view class="toolbar-subtitle">心愿目标与每周利息</view>
+      </view>
+    </view>
+    <button class="outline-btn" bindtap="openMenu">账户菜单</button>
+  </view>
+
+  <view class="hero-card vault-summary">
+    <view class="vault-summary-left">
+      <view class="summary-label">定期金库总存款</view>
+      <view class="summary-amount mono">{{totalVaultSavedText}}</view>
+      <view class="summary-desc">虚拟年利率 +5% · 存钱赚星币</view>
+    </view>
+    <button class="coin-pill" bindtap="openStore">{{bankState.points}} 星币</button>
+  </view>
+
+  <view class="jars-section">
+    <view class="section-head">
+      <view class="section-title">定期存钱罐</view>
+      <view wx:if="{{toastMessage}}" class="toast-inline">{{toastMessage}}</view>
+    </view>
+
+    <view class="jar-list">
+      <view wx:for="{{jarsView}}" wx:key="id" class="card jar-card">
+        <image class="jar-image" src="{{item.image}}" mode="aspectFill" />
+        <view class="jar-content">
+          <view class="jar-title-row">
+            <view class="jar-name">{{item.name}}</view>
+            <view class="jar-percent mono {{item.percentClass}}">{{item.pct}}%</view>
+          </view>
+
+          <view class="progress-track">
+            <view class="progress-bar {{item.barClass}}" style="width: {{item.pct}}%"></view>
+          </view>
+
+          <view class="jar-bottom-row">
+            <view class="jar-amounts mono">{{item.savedText}} / {{item.targetText}}</view>
+            <button
+              class="boost-btn {{item.isComplete ? 'boost-done' : ''}}"
+              disabled="{{item.isComplete}}"
+              data-id="{{item.id}}"
+              bindtap="handleBoost"
+            >
+              {{item.isComplete ? '已达成' : '+¥10'}}
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{panelOpen}}" class="goal-panel">
+    <view class="goal-panel-head">
+      <view class="goal-panel-title">语音开启新星愿罐</view>
+      <button class="panel-close" bindtap="handleClosePanel" aria-label="关闭面板">×</button>
+    </view>
+
+    <button
+      class="goal-mic {{isListening ? 'mic-listening' : ''}}"
+      bindtap="handlePanelMicToggle"
+      aria-label="说出新定期目标"
+    >
+      {{isListening ? '📊' : '🎙️'}}
+    </button>
+
+    <view class="goal-status {{isListening ? 'listening-text' : ''}}">
+      {{isListening ? '正在聆听中...' : '点击说出目标与金额'}}
+    </view>
+
+    <view wx:if="{{isListening}}" class="status-box listening-box listening-row">
+      <text>正在聆听... 请说出目标和金额</text>
+      <button class="stop-link" bindtap="stopListening">停止</button>
+    </view>
+
+    <view wx:if="{{voiceResult}}" class="status-box result-box">
+      ✓ {{voiceResult}}
+    </view>
+
+    <view class="input-bar">
+      <input
+        class="text-input"
+        value="{{goalInput}}"
+        placeholder="输入目标，如：自行车目标300元"
+        confirm-type="done"
+        bindinput="handleGoalInput"
+        bindconfirm="handleManualGoal"
+      />
+      <button class="inline-btn" bindtap="handleManualGoal">创建</button>
+    </view>
+
+    <view class="sample-copy muted small">
+      <text>试试说：</text>
+      <text class="sample-link" data-text="自行车目标300元" bindtap="handleGoalSample">“自行车目标300元”</text>
+      <text> 或 </text>
+      <text class="sample-link" data-text="太空滑板200元" bindtap="handleGoalSample">“太空滑板200元”</text>
+    </view>
+  </view>
+
+  <button class="primary-btn" bindtap="handleOpenPanelAndListen">
+    <text>🎙️</text>
+    <text>{{panelOpen ? '重新语音录入目标' : '语音新建定期目标'}}</text>
+  </button>
+
+  <bank-menu
+    visible="{{menuVisible}}"
+    bank-state="{{bankState}}"
+    bind:close="closeMenu"
+    bind:navigate="handleMenuNavigate"
+    bind:toggleskin="toggleSkin"
+    bind:reset="resetData"
+  />
+</view>

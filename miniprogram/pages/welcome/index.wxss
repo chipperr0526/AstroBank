@@ -1,0 +1,71 @@
+.welcome-page {
+  min-height: 100vh;
+  justify-content: space-between;
+}
+
+.hero-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18rpx;
+  padding: 40rpx 32rpx;
+}
+
+.hero-image {
+  width: 224rpx;
+  height: 224rpx;
+  border-radius: 28rpx;
+  border: 4rpx solid #5fa1ff;
+  background: #eef0ff;
+}
+
+.hero-title {
+  margin-top: 8rpx;
+  font-size: 54rpx;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #eff2ff;
+}
+
+.hero-desc {
+  font-size: 27rpx;
+  color: #eff2ff;
+}
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.feature-card {
+  padding: 26rpx;
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  text-align: left;
+}
+
+.feature-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.feature-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #202d51;
+}
+
+.feature-desc {
+  margin-top: 6rpx;
+  font-size: 25rpx;
+  color: #4d5a81;
+}
+
+.feature-arrow {
+  color: #005bae;
+  font-size: 44rpx;
+  line-height: 1;
+}

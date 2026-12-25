@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "定期金库",
+  "usingComponents": {
+    "bank-menu": "/components/bank-menu/index"
+  }
+}
